@@ -110,3 +110,25 @@ Escolha o repositório privado `codebasewebsites/Code-Base-Websites` e configure
 ## Proteção adicional recomendada antes de divulgar
 
 Configure Firebase App Check para o app Web e monitore erros de Firestore. Como o formulário permite criação pública de briefings, App Check ajuda a reduzir abuso automatizado; ele não substitui as regras de segurança.
+
+## 9. E-mail automático de cada briefing (Cloud Function)
+
+A função `functions/index.js` (`emailNovoBriefing`) dispara quando um documento novo entra em `briefings` e manda um e-mail com todas as respostas para o e-mail da empresa. O e-mail sai em UTF-8 (assunto, texto e HTML), então acentos, ç e emoji chegam corretos.
+
+Requer o plano Blaze do Firebase (Cloud Functions). Para o Gmail, use uma senha de app (Conta Google > Segurança > Senhas de app).
+
+```bash
+cp functions/.env.example functions/.env   # preencha SMTP_USER e MAIL_TO
+firebase functions:secrets:set SMTP_PASS   # cole a senha de app
+firebase deploy --only functions
+```
+
+Não converta o texto antes de enviar (Buffer latin1, escape, encodeURIComponent): é isso que gera "NÃ£o", "N%C3%A3o" ou "N=C3=A3o" no e-mail.
+
+### Testar localmente sem mandar e-mail de verdade
+
+1. Instale Java 25+ e rode `npm install` em `functions/`.
+2. Crie `functions/.env` com `SMTP_HOST=127.0.0.1`, `SMTP_PORT=2525`, `SMTP_USER=site@teste.local`, `MAIL_TO=equipe@teste.local` e `functions/.secret.local` com `SMTP_PASS=teste`.
+3. Rode um servidor SMTP de teste na porta 2525 (por exemplo `npx maildev --smtp 2525`, que mostra os e-mails em http://localhost:1080).
+4. `firebase emulators:start --only firestore,functions,hosting` e envie o formulário em http://127.0.0.1:5000/form.html com o Firestore apontado para o emulador.
+5. `npm test` em `functions/` confere o texto do e-mail.
