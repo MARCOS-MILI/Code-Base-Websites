@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1c">
+  <title>Acesso | Code Base Websites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 18% 15%,#173b93 0,transparent 34%),radial-gradient(circle at 85% 85%,#10245e 0,transparent 32%),#080d1c;color:#f5f7ff;font:15px/1.6 Inter,system-ui,sans-serif}
+    .shell{width:min(100%,460px);padding:34px;border:1px solid #ffffff20;border-radius:24px;background:#111a30d9;box-shadow:0 24px 90px #0008;backdrop-filter:blur(18px)}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.brand img{width:48px;height:54px;object-fit:contain;filter:brightness(0) invert(1)}.brand b{font:700 19px "Space Grotesk",sans-serif}
+    .eyebrow{color:#8eabff;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+    h1{font:700 clamp(30px,7vw,38px)/1.08 "Space Grotesk",sans-serif;margin:10px 0 12px}p{color:#aebbd7;margin:0 0 22px}
+    button{width:100%;min-height:54px;border:0;border-radius:12px;background:#fff;color:#141b2a;font:700 15px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px}
+    button:disabled{opacity:.6;cursor:wait}.google{width:20px;height:20px}
+    .msg{display:none;margin-top:18px;padding:14px;border-radius:12px;background:#192744;border:1px solid #31466f;color:#dce6ff;overflow-wrap:anywhere}
+    .msg.error{background:#3a1c2a;border-color:#8a3851;color:#ffdce5}.msg strong{display:block;margin-bottom:4px}
+    .uid{display:block;margin-top:8px;padding:9px;background:#080d1c;border-radius:8px;color:#9ab4ff;font-size:12px;user-select:all}
+    a{color:#9ab4ff}.back{display:block;text-align:center;margin-top:22px;color:#aebbd7;text-decoration:none}
+    .small{font-size:12px;color:#8291af;margin-top:22px}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand"><img src="head-logo.webp" alt=""><b>Code Base Websites</b></div>
+    <div class="eyebrow">Área de acesso</div>
+    <h1>Bem-vindo de volta.</h1>
+    <p>Entre com sua Conta Google. Clientes novos aguardam aprovação da equipe; administradores precisam receber um convite do proprietário.</p>
+    <button id="googleLogin" type="button">
+      <svg class="google" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.73 7.18l7.64 5.92c4.46-4.12 7.16-10.2 7.16-17.57Z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.55 2.56 10.78l7.97-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.88l-7.64-5.92c-2.12 1.42-4.83 2.27-8.26 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>
+      Continuar com Google
+    </button>
+    <div id="status" class="msg" role="status" aria-live="polite"></div>
+    <a class="back" href="index.html">← Voltar ao site</a>
+    <div class="small">O acesso administrativo nunca é liberado apenas por fazer login. A autorização é verificada no Firestore.</div>
+  </main>
+
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+    import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const button = document.getElementById("googleLogin");
+    const statusBox = document.getElementById("status");
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+
+    function showMessage(title, message, isError = false, uid = "") {
+      statusBox.className = "msg" + (isError ? " error" : "");
+      statusBox.style.display = "block";
+      statusBox.replaceChildren();
+      const strong = document.createElement("strong");
+      strong.textContent = title;
+      const text = document.createElement("span");
+      text.textContent = message;
+      statusBox.append(strong, text);
+      if (uid) {
+        const code = document.createElement("code");
+        code.className = "uid";
+        code.textContent = "UID: " + uid;
+        statusBox.append(code);
+        const note = document.createElement("p");
+        note.style.margin = "10px 0 0";
+        note.style.fontSize = "12px";
+        note.textContent = "Guarde este UID. O proprietário inicial deve cadastrá-lo manualmente na coleção owners do Firestore.";
+        statusBox.append(note);
+      }
+    }
+
+    let processingUid = null;
+
+    async function continueWithUser(user) {
+      // O botão de login e o observador de autenticação podem disparar juntos.
+      // Evitamos executar a aprovação/convite duas vezes para o mesmo UID.
+      if (processingUid === user.uid) return;
+      processingUid = user.uid;
+      try {
+        const profileRef = doc(db, "users", user.uid);
+        let profileSnap = await getDoc(profileRef);
+        if (!profileSnap.exists()) {
+          await setDoc(profileRef, {
+            email: user.email || "",
+            displayName: user.displayName || "",
+            photoURL: user.photoURL || "",
+            status: "pending",
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          profileSnap = await getDoc(profileRef);
+        }
+
+        const ownerSnap = await getDoc(doc(db, "owners", user.uid));
+        if (ownerSnap.exists()) {
+          location.replace("admin.html");
+          return;
+        }
+
+        const adminSnap = await getDoc(doc(db, "admins", user.uid));
+        if (adminSnap.exists()) {
+          location.replace("admin.html");
+          return;
+        }
+
+        const email = (user.email || "").toLowerCase();
+        if (email) {
+          const inviteSnap = await getDoc(doc(db, "adminInvites", email));
+          if (inviteSnap.exists() && inviteSnap.data().active === true) {
+            await setDoc(doc(db, "admins", user.uid), {
+              email: user.email,
+              displayName: user.displayName || "",
+              role: "admin",
+              createdAt: serverTimestamp()
+            });
+            location.replace("admin.html");
+            return;
+          }
+        }
+
+        const profile = profileSnap.data();
+        if (profile.status === "approved") {
+          location.replace("client.html");
+        } else if (profile.status === "blocked") {
+          showMessage("Acesso não liberado", "Sua conta está bloqueada. Entre em contato com a Code Base Websites.", true);
+        } else {
+          showMessage("Solicitação recebida", "Sua conta foi criada e está aguardando aprovação da equipe. Não é necessário se cadastrar novamente.", false, user.uid);
+        }
+      } finally {
+        processingUid = null;
+      }
+    }
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      button.textContent = "Conectando ao Google...";
+      statusBox.style.display = "none";
+      try {
+        const result = await signInWithPopup(auth, provider);
+        await continueWithUser(result.user);
+      } catch (error) {
+        console.error(error);
+        showMessage("Não foi possível entrar", error.message || "Verifique a configuração do provedor Google e tente novamente.", true);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Continuar com Google";
+      }
+    });
+
+    onAuthStateChanged(auth, async user => {
+      if (!user) return;
+      try {
+        await continueWithUser(user);
+      } catch (error) {
+        console.error(error);
+        showMessage("Configuração pendente", "A autenticação ocorreu, mas o Firestore não liberou a operação. Confira se o banco e as regras já foram configurados.", true, user.uid);
+      }
+    });
+  </script>
+</body>
+</html>

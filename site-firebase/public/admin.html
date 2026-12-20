@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1c">
+  <title>Painel administrativo | Code Base Websites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#080d1c;color:#eef3ff;font:14px/1.55 Inter,sans-serif}.top{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4vw;border-bottom:1px solid #ffffff18;background:#0d1427;position:sticky;top:0;z-index:4}.brand{font:700 19px "Space Grotesk",sans-serif}.brand span{color:#7f9fff}.top-right{display:flex;align-items:center;gap:12px;color:#aab8d4}.top button,.btn{border:0;border-radius:9px;padding:10px 14px;background:#2454e8;color:white;font-weight:700;cursor:pointer}.wrap{max-width:1320px;margin:auto;padding:34px 4vw 70px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8eabff;font-weight:700}h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0}h1{font-size:34px;margin:8px 0 5px}h2{font-size:22px}h3{font-size:16px}.muted{color:#9eacc7}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0}.stat,.panel{border:1px solid #ffffff18;background:#111a30;border-radius:15px;padding:19px}.stat b{display:block;font:700 30px "Space Grotesk",sans-serif;color:#fff}.stat span{color:#aab8d4;font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr);gap:17px;align-items:start}.panel{margin-bottom:17px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.list{display:grid;gap:10px}.item{padding:14px;border:1px solid #263451;border-radius:12px;background:#0d162a;display:grid;gap:8px}.item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.item p{margin:0;color:#aab8d4;white-space:pre-wrap;overflow-wrap:anywhere}.tag{display:inline-block;padding:3px 9px;border:1px solid #34466d;border-radius:999px;color:#a9bcff;font-size:11px}.fields{display:grid;gap:10px}.fields input,.fields select{width:100%;min-height:43px;padding:10px 12px;background:#0a1121;color:#eef3ff;border:1px solid #34415c;border-radius:9px;font:inherit}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{border:1px solid #34466d;border-radius:8px;padding:7px 10px;background:#182849;color:#dfe8ff;cursor:pointer}.actions button.danger{background:#351c2a;border-color:#71364c;color:#ffc9d7}.status{margin:12px 0;padding:11px 13px;background:#15213c;border:1px solid #31466f;border-radius:9px;color:#cad8ff;display:none;overflow-wrap:anywhere}.empty{padding:18px;text-align:center;color:#9eacc7;border:1px dashed #34415c;border-radius:10px}.hidden{display:none!important}.email{color:#c5d5ff;overflow-wrap:anywhere}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tabs button{border:1px solid #34415c;border-radius:999px;padding:8px 13px;background:transparent;color:#aab8d4;cursor:pointer}.tabs button.active{background:#1d3f9f;color:#fff;border-color:#3964da}.section[hidden]{display:none}@media(max-width:900px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.top{padding:0 16px}.top-right span{display:none}.wrap{padding:26px 16px 50px}.cards{gap:9px}.stat{padding:14px}.stat b{font-size:25px}h1{font-size:29px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">CODE BASE <span>WEBSITES</span></div>
+    <div class="top-right"><span id="who">Verificando acesso...</span><button id="logout" type="button">Sair</button></div>
+  </header>
+  <main class="wrap">
+    <div class="eyebrow">Central de gestão</div>
+    <h1>Painel administrativo</h1>
+    <p class="muted">Clientes, briefings e andamento dos projetos em um só lugar.</p>
+    <div id="notice" class="status" role="status" aria-live="polite"></div>
+    <div id="dashboard" class="hidden">
+      <section class="cards">
+        <div class="stat"><b id="countBriefings">0</b><span>Briefings recebidos</span></div>
+        <div class="stat"><b id="countPending">0</b><span>Contas aguardando aprovação</span></div>
+        <div class="stat"><b id="countProjects">0</b><span>Projetos em desenvolvimento</span></div>
+        <div class="stat"><b id="countDone">0</b><span>Sites entregues</span></div>
+      </section>
+
+      <div class="tabs">
+        <button class="active" data-tab="briefings">Briefings</button>
+        <button data-tab="users">Contas de clientes</button>
+        <button data-tab="team" id="teamTab" class="hidden">Equipe e convites</button>
+      </div>
+
+      <section class="section" id="section-briefings">
+        <div class="panel">
+          <div class="panel-head"><h2>Briefings recebidos</h2><button class="btn" id="refreshBriefings" type="button">Atualizar</button></div>
+          <div class="list" id="briefingList"><div class="empty">Carregando briefings...</div></div>
+        </div>
+      </section>
+
+      <section class="section" id="section-users" hidden>
+        <div class="panel">
+          <div class="panel-head"><h2>Solicitações de conta</h2><button class="btn" id="refreshUsers" type="button">Atualizar</button></div>
+          <div class="list" id="userList"><div class="empty">Carregando contas...</div></div>
+        </div>
+      </section>
+
+      <section class="section" id="section-team" hidden>
+        <div class="layout">
+          <div class="panel">
+            <div class="panel-head"><h2>Administradores</h2><button class="btn" id="refreshTeam" type="button">Atualizar</button></div>
+            <div id="adminList" class="list"><div class="empty">Carregando equipe...</div></div>
+          </div>
+          <div class="panel">
+            <h2>Convidar administrador</h2>
+            <p class="muted">Adicione o e-mail Google do colega. Quando ele entrar com essa mesma conta, o convite será aceito automaticamente.</p>
+            <form id="inviteForm" class="fields">
+              <input id="inviteEmail" type="email" placeholder="colega@gmail.com" required>
+              <button class="btn" type="submit">Adicionar e-mail</button>
+            </form>
+            <div class="muted" style="font-size:12px;margin-top:12px">Somente o proprietário pode convidar ou remover administradores.</div>
+            <h3 style="margin-top:26px">Convites pendentes</h3>
+            <div id="inviteList" class="list" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      collection, doc, getDoc, getDocs, query, orderBy, limit, where,
+      updateDoc, setDoc, deleteDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const el = id => document.getElementById(id);
+    let currentUser = null;
+    let ownerMode = false;
+
+    function message(text, error = false) {
+      const box = el("notice");
+      box.textContent = text;
+      box.style.display = "block";
+      box.style.borderColor = error ? "#8d3f55" : "#31466f";
+      box.style.background = error ? "#351c2a" : "#15213c";
+    }
+
+    function makeEmpty(text) {
+      const node = document.createElement("div");
+      node.className = "empty";
+      node.textContent = text;
+      return node;
+    }
+
+    function addText(parent, tag, text, className = "") {
+      const node = document.createElement(tag);
+      node.textContent = text || "";
+      if (className) node.className = className;
+      parent.append(node);
+      return node;
+    }
+
+    function makeButton(text, handler, danger = false) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = text;
+      if (danger) button.className = "danger";
+      button.addEventListener("click", handler);
+      return button;
+    }
+
+    async function loadBriefings() {
+      const list = el("briefingList");
+      list.replaceChildren(makeEmpty("Carregando briefings..."));
+      try {
+        const snapshot = await getDocs(query(collection(db, "briefings"), orderBy("createdAt", "desc"), limit(100)));
+        list.replaceChildren();
+        const docs = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+        el("countBriefings").textContent = String(docs.length);
+        el("countProjects").textContent = String(docs.filter(x => x.statusProjeto === "em_desenvolvimento").length);
+        el("countDone").textContent = String(docs.filter(x => x.statusProjeto === "entregue").length);
+        if (!docs.length) list.append(makeEmpty("Ainda não há briefings cadastrados."));
+        docs.forEach(data => {
+          const card = document.createElement("article");
+          card.className = "item";
+          const head = document.createElement("div");
+          head.className = "item-head";
+          const title = document.createElement("div");
+          addText(title, "h3", data.empresa || "Empresa não informada");
+          addText(title, "div", (data.nome || "Contato") + " · " + (data.email || ""), "muted");
+          head.append(title);
+          addText(head, "span", data.statusProjeto || "novo", "tag");
+          card.append(head);
+          addText(card, "p", data.descricao || "Sem descrição informada.");
+          addText(card, "p", "WhatsApp: " + (data.whatsapp || "—") + " · Ramo: " + (data.ramo || "—"));
+          addText(card, "p", "Estilo: " + (data.estilo || "—") + (data.artes ? " · Conceito artístico" : ""));
+          addText(card, "p", "Disponibilidade: " + ((data.datasDisponiveis || []).join(", ") || "A combinar") + " · " + (data.periodo || "Qualquer período"));
+          const details = document.createElement("details");
+          const summary = document.createElement("summary");
+          summary.textContent = "Ver briefing completo";
+          summary.style.cssText = "cursor:pointer;color:#9ab4ff;font-weight:700;margin:5px 0";
+          const allFields = document.createElement("div");
+          allFields.style.cssText = "display:grid;gap:7px;padding:12px;background:#0a1121;border-radius:9px;margin-top:8px";
+          const labels = {
+            regiao:"Cidade/região",servicos:"Produtos e serviços",publico:"Público ideal",
+            conceito:"Conceito artístico",cores:"Cores",logo:"Logotipo",referencias:"Referências",
+            secoes:"Seções e funcionalidades",extras:"Outras funcionalidades",fotos:"Fotos disponíveis",
+            dominio:"Domínio/hospedagem",redes:"Redes sociais",horarios:"Horários de atendimento",
+            disponibilidade:"Observações sobre disponibilidade",prazo:"Prazo desejado",origem:"Origem do contato",
+            observacoes:"Observações adicionais"
+          };
+          Object.entries(labels).forEach(([key,label]) => {
+            const value = data[key];
+            const line = document.createElement("p");
+            line.style.margin = "0";
+            line.textContent = label + ": " + (Array.isArray(value) ? value.join(", ") : (value || "—"));
+            allFields.append(line);
+          });
+          details.append(summary, allFields);
+          card.append(details);
+          const controls = document.createElement("div");
+          controls.className = "actions";
+          const statusSelect = document.createElement("select");
+          statusSelect.setAttribute("aria-label", "Status do projeto");
+          [
+            ["novo","Novo contato"],["em_conversa","Em conversa"],["previa_criada","Prévia criada"],
+            ["proposta_enviada","Proposta enviada"],["aprovado","Aprovado"],["em_desenvolvimento","Em desenvolvimento"],["entregue","Entregue"]
+          ].forEach(([value,label]) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = label;
+            statusSelect.append(option);
+          });
+          statusSelect.value = data.statusProjeto || "novo";
+          statusSelect.addEventListener("change", async () => {
+            try {
+              await updateDoc(doc(db, "briefings", data.id), { statusProjeto: statusSelect.value, updatedAt: serverTimestamp() });
+              message("Status do projeto atualizado.");
+              await loadBriefings();
+            } catch (error) { message("Não foi possível atualizar: " + error.message, true); }
+          });
+          controls.append(statusSelect);
+          const wa = makeButton("Abrir WhatsApp", () => {
+            const phone = String(data.whatsapp || "").replace(/\D/g, "");
+            if (phone) window.open("https://wa.me/" + phone, "_blank", "noopener,noreferrer");
+          });
+          controls.append(wa);
+          card.append(controls);
+          list.append(card);
+        });
+      } catch (error) {
+        console.error(error);
+        list.replaceChildren(makeEmpty("Erro ao carregar briefings. Confira as regras do Firestore."));
+        message("Falha ao carregar briefings: " + error.message, true);
+      }
+    }
+
+    async function loadUsers() {
+      const list = el("userList");
+      list.replaceChildren(makeEmpty("Carregando contas..."));
+      try {
+        const snapshot = await getDocs(query(collection(db, "users"), where("status", "==", "pending"), limit(100)));
+        list.replaceChildren();
+        el("countPending").textContent = String(snapshot.size);
+        if (!snapshot.size) list.append(makeEmpty("Nenhuma conta aguardando aprovação."));
+        snapshot.docs.forEach(userDoc => {
+          const data = userDoc.data();
+          const card = document.createElement("article");
+          card.className = "item";
+          addText(card, "h3", data.displayName || "Cliente");
+          addText(card, "div", data.email || "", "email");
+          addText(card, "div", "UID: " + userDoc.id, "muted");
+          const actions = document.createElement("div");
+          actions.className = "actions";
+          actions.append(makeButton("Aprovar conta", async () => {
+            try {
+              await updateDoc(doc(db, "users", userDoc.id), { status: "approved", updatedAt: serverTimestamp() });
+              message("Conta aprovada.");
+              await loadUsers();
+            } catch (error) { message("Não foi possível aprovar: " + error.message, true); }
+          }));
+          actions.append(makeButton("Bloquear", async () => {
+            try {
+              await updateDoc(doc(db, "users", userDoc.id), { status: "blocked", updatedAt: serverTimestamp() });
+              message("Conta bloqueada.");
+              await loadUsers();
+            } catch (error) { message("Não foi possível bloquear: " + error.message, true); }
+          }, true));
+          card.append(actions);
+          list.append(card);
+        });
+      } catch (error) {
+        console.error(error);
+        list.replaceChildren(makeEmpty("Erro ao carregar contas."));
+        message("Falha ao consultar contas: " + error.message, true);
+      }
+    }
+
+    async function loadTeam() {
+      if (!ownerMode) return;
+      const admins = el("adminList");
+      const invites = el("inviteList");
+      admins.replaceChildren(makeEmpty("Carregando equipe..."));
+      invites.replaceChildren();
+      try {
+        const adminSnapshot = await getDocs(collection(db, "admins"));
+        admins.replaceChildren();
+        if (!adminSnapshot.size) admins.append(makeEmpty("Nenhum administrador adicional cadastrado."));
+        adminSnapshot.docs.forEach(adminDoc => {
+          const data = adminDoc.data();
+          const card = document.createElement("article");
+          card.className = "item";
+          addText(card, "strong", data.displayName || data.email || "Administrador");
+          addText(card, "div", data.email || "", "email");
+          addText(card, "div", "UID: " + adminDoc.id, "muted");
+          const actions = document.createElement("div");
+          actions.className = "actions";
+          actions.append(makeButton("Remover acesso", async () => {
+            if (!confirm("Remover o acesso administrativo de " + (data.email || "este usuário") + "?")) return;
+            try {
+              await deleteDoc(doc(db, "admins", adminDoc.id));
+              if (data.email) await deleteDoc(doc(db, "adminInvites", data.email.toLowerCase())).catch(() => {});
+              message("Acesso administrativo removido.");
+              await loadTeam();
+            } catch (error) { message("Não foi possível remover: " + error.message, true); }
+          }, true));
+          card.append(actions);
+          admins.append(card);
+        });
+
+        const inviteSnapshot = await getDocs(collection(db, "adminInvites"));
+        if (!inviteSnapshot.size) invites.append(makeEmpty("Nenhum convite pendente."));
+        inviteSnapshot.docs.forEach(inviteDoc => {
+          const data = inviteDoc.data();
+          const item = document.createElement("article");
+          item.className = "item";
+          addText(item, "div", data.email || inviteDoc.id, "email");
+          addText(item, "span", data.active ? "Ativo — aguardando o primeiro login" : "Inativo", "tag");
+          item.append(makeButton("Cancelar convite", async () => {
+            try {
+              await deleteDoc(doc(db, "adminInvites", inviteDoc.id));
+              message("Convite removido.");
+              await loadTeam();
+            } catch (error) { message("Não foi possível cancelar o convite: " + error.message, true); }
+          }, true));
+          invites.append(item);
+        });
+      } catch (error) {
+        console.error(error);
+        admins.replaceChildren(makeEmpty("Não foi possível carregar a equipe."));
+        message("Falha ao consultar administradores: " + error.message, true);
+      }
+    }
+
+    el("inviteForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!ownerMode || !currentUser) return;
+      const email = el("inviteEmail").value.trim().toLowerCase();
+      if (!email) return;
+      try {
+        await setDoc(doc(db, "adminInvites", email), {
+          email,
+          role: "admin",
+          active: true,
+          createdAt: serverTimestamp(),
+          createdBy: currentUser.uid
+        });
+        el("inviteEmail").value = "";
+        message("Convite registrado. O colega deve entrar com esta mesma Conta Google em /login.html.");
+        await loadTeam();
+      } catch (error) {
+        message("Não foi possível registrar o convite: " + error.message, true);
+      }
+    });
+
+    document.querySelectorAll("[data-tab]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-tab]").forEach(item => item.classList.toggle("active", item === button));
+        document.querySelectorAll(".section").forEach(section => section.hidden = section.id !== "section-" + button.dataset.tab);
+      });
+    });
+
+    el("refreshBriefings").addEventListener("click", loadBriefings);
+    el("refreshUsers").addEventListener("click", loadUsers);
+    el("refreshTeam").addEventListener("click", loadTeam);
+    el("logout").addEventListener("click", () => signOut(auth).then(() => location.replace("login.html")));
+
+    onAuthStateChanged(auth, async user => {
+      if (!user) { location.replace("login.html"); return; }
+      currentUser = user;
+      el("who").textContent = user.email || "Conta autenticada";
+      try {
+        const ownerSnap = await getDoc(doc(db, "owners", user.uid));
+        const adminSnap = await getDoc(doc(db, "admins", user.uid));
+        if (!ownerSnap.exists() && !adminSnap.exists()) {
+          message("Esta conta não tem permissão administrativa. Entre com a conta proprietária ou peça ao proprietário um convite.", true);
+          el("who").textContent = "Acesso não autorizado";
+          return;
+        }
+        ownerMode = ownerSnap.exists();
+        el("dashboard").classList.remove("hidden");
+        if (ownerMode) el("teamTab").classList.remove("hidden");
+        await Promise.all([loadBriefings(), loadUsers()]);
+        if (ownerMode) await loadTeam();
+      } catch (error) {
+        console.error(error);
+        message("Não foi possível validar o acesso. Confira se o Firestore e suas regras foram publicados: " + error.message, true);
+      }
+    });
+  </script>
+</body>
+</html>
