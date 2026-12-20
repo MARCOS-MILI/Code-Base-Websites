@@ -1,0 +1,147 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // O primeiro proprietário é cadastrado manualmente no Console do Firebase
+    // em owners/{UID}. Nenhum usuário pode conceder esse nível a si próprio.
+    function isOwner() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/owners/$(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return isOwner()
+        || (signedIn()
+          && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function validBriefing() {
+      let d = request.resource.data;
+      return d.keys().hasAll([
+          'nome', 'empresa', 'whatsapp', 'email', 'ramo', 'regiao',
+          'servicos', 'descricao', 'publico', 'estilo', 'artes',
+          'conceito', 'cores', 'logo', 'referencias', 'secoes', 'extras',
+          'fotos', 'dominio', 'redes', 'horarios', 'datasDisponiveis',
+          'periodo', 'disponibilidade', 'prazo', 'origem', 'observacoes',
+          'consentimento', 'status', 'createdAt', 'updatedAt'
+        ])
+        && d.keys().hasOnly([
+          'nome', 'empresa', 'whatsapp', 'email', 'ramo', 'regiao',
+          'servicos', 'descricao', 'publico', 'estilo', 'artes',
+          'conceito', 'cores', 'logo', 'referencias', 'secoes', 'extras',
+          'fotos', 'dominio', 'redes', 'horarios', 'datasDisponiveis',
+          'periodo', 'disponibilidade', 'prazo', 'origem', 'observacoes',
+          'consentimento', 'status', 'createdAt', 'updatedAt'
+        ])
+        && d.nome is string && d.nome.size() > 0 && d.nome.size() <= 120
+        && d.empresa is string && d.empresa.size() > 0 && d.empresa.size() <= 160
+        && d.whatsapp is string && d.whatsapp.size() <= 40
+        && d.email is string && d.email.size() > 3 && d.email.size() <= 160
+        && d.ramo is string && d.ramo.size() <= 100
+        && d.regiao is string && d.regiao.size() <= 160
+        && d.servicos is string && d.servicos.size() <= 3000
+        && d.descricao is string && d.descricao.size() > 0 && d.descricao.size() <= 6000
+        && d.publico is string && d.publico.size() <= 2000
+        && d.estilo is string && d.estilo.size() <= 120
+        && d.artes is bool
+        && d.conceito is string && d.conceito.size() <= 3000
+        && d.cores is string && d.cores.size() <= 300
+        && d.logo is string && d.logo.size() <= 120
+        && d.referencias is string && d.referencias.size() <= 3000
+        && d.secoes is list && d.secoes.size() <= 20
+        && d.extras is string && d.extras.size() <= 3000
+        && d.fotos is string && d.fotos.size() <= 120
+        && d.dominio is string && d.dominio.size() <= 120
+        && d.redes is string && d.redes.size() <= 500
+        && d.horarios is string && d.horarios.size() <= 300
+        && d.datasDisponiveis is list && d.datasDisponiveis.size() <= 3
+        && d.periodo is string && d.periodo.size() <= 80
+        && d.disponibilidade is string && d.disponibilidade.size() <= 2000
+        && d.prazo is string && d.prazo.size() <= 120
+        && d.origem is string && d.origem.size() <= 120
+        && d.observacoes is string && d.observacoes.size() <= 3000
+        && d.consentimento == true
+        && d.status == 'novo'
+        && d.createdAt == request.time
+        && d.updatedAt == request.time;
+    }
+
+    match /owners/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      // O cadastro inicial e alterações de proprietário são feitos no Console
+      // ou por um processo confiável com Firebase Admin SDK.
+      allow write: if false;
+    }
+
+    match /admins/{uid} {
+      allow read: if isOwner() || (signedIn() && request.auth.uid == uid);
+
+      // Um e-mail só vira administrador se o proprietário tiver criado antes
+      // um convite ativo em adminInvites/{email}. O próprio usuário aceita
+      // o convite ao entrar com a mesma Conta Google.
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['email', 'displayName', 'role', 'createdAt'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'admin'
+        && request.resource.data.createdAt == request.time
+        && exists(/databases/$(database)/documents/adminInvites/$(request.auth.token.email))
+        && get(/databases/$(database)/documents/adminInvites/$(request.auth.token.email)).data.active == true;
+
+      allow update, delete: if isOwner();
+    }
+
+    match /adminInvites/{email} {
+      allow read: if isOwner()
+        || (signedIn() && request.auth.token.email == email);
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['email', 'role', 'active', 'createdAt', 'createdBy'])
+        && request.resource.data.email == email
+        && request.resource.data.role == 'admin'
+        && request.resource.data.active == true;
+      allow delete: if isOwner();
+    }
+
+    match /users/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'email', 'displayName', 'photoURL', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isAdmin()
+        || (signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['displayName', 'photoURL', 'updatedAt']));
+      allow delete: if isOwner();
+    }
+
+    match /briefings/{briefingId} {
+      allow create: if validBriefing();
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /proposals/{proposalId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /projects/{projectId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

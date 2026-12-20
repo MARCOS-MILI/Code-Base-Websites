@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1240e0" />
+  <title>Solicite seu site | Code Base Websites</title>
+  <meta name="description" content="Conte para a Code Base Websites como é o seu negócio e vamos preparar uma prévia personalizada do seu site." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="briefing-page">
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img class="ink" src="head-logo.webp" alt="" />
+        <span class="wm">Code Base Websites</span>
+      </a>
+      <nav aria-label="Principal">
+        <a href="index.html">Voltar ao site</a>
+        <a class="btn pri" href="#briefing">Solicitar prévia</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="briefing-hero">
+      <div class="briefing-wrap">
+        <div class="briefing-intro">
+          <p class="briefing-kicker">Code Base Websites · Briefing inicial</p>
+          <h1>Vamos dar forma à sua <em>ideia.</em></h1>
+          <p>Conte um pouco sobre seu negócio, suas referências e o que você imagina para o site. Com essas informações, nossa equipe consegue preparar uma direção visual e conversar com você sobre a melhor solução.</p>
+          <div class="briefing-note">
+            <strong>Sem compromisso nesta etapa.</strong>
+            <span>Você recebe uma prévia personalizada e só fecha se gostar. Os projetos começam em R$ 300, conforme o tamanho e a complexidade.</span>
+          </div>
+        </div>
+        <div class="briefing-eagle">
+          <img src="logo.webp" alt="Gavião de coroa, símbolo da Code Base Websites" />
+        </div>
+      </div>
+    </section>
+
+    <section class="briefing-section" id="briefing">
+      <div class="briefing-form-heading">
+        <span class="briefing-overline">01 — Seu projeto</span>
+        <h2>Ficha de criação do site</h2>
+        <p>Preencha o que já souber. Se ainda não tiver alguma resposta, pode deixar em branco.</p>
+      </div>
+
+      <form id="clientBriefing" class="briefing-form">
+        <fieldset>
+          <legend><span>01</span> Seus dados para contato</legend>
+          <div class="briefing-grid">
+            <label>Nome / responsável
+              <input name="nome" autocomplete="name" placeholder="Como podemos chamar você?" required />
+            </label>
+            <label>Nome da empresa ou marca
+              <input name="empresa" autocomplete="organization" placeholder="Nome do seu negócio" required />
+            </label>
+            <label>Número de celular / WhatsApp
+              <input name="whatsapp" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required />
+            </label>
+            <label>E-mail comercial
+              <input name="email" type="email" autocomplete="email" placeholder="voce@suaempresa.com.br" required />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>02</span> Sobre o seu negócio</legend>
+          <div class="briefing-grid">
+            <label>Ramo de atuação
+              <select name="ramo" required>
+                <option value="">Selecione uma opção</option>
+                <option>Oficina / automotivo</option>
+                <option>Clínica / saúde</option>
+                <option>Estética / beleza</option>
+                <option>Reformas / construção</option>
+                <option>Loja / comércio</option>
+                <option>Alimentação</option>
+                <option>Música / banda / artista</option>
+                <option>Esporte / skate / cultura</option>
+                <option>Serviços profissionais</option>
+                <option>Outro</option>
+              </select>
+            </label>
+            <label>Cidade e região atendida
+              <input name="regiao" placeholder="Ex.: Brusque e região" />
+            </label>
+            <label class="briefing-full">O que sua empresa oferece?
+              <textarea name="servicos" rows="3" placeholder="Conte quais são seus principais produtos, serviços ou atividades."></textarea>
+            </label>
+            <label class="briefing-full">Descrição base do site
+              <textarea name="descricao" rows="5" required placeholder="Qual é a história do negócio? O que você gostaria que o visitante entendesse ao entrar no site? Quais são seus diferenciais?"></textarea>
+            </label>
+            <label class="briefing-full">Quem é seu público / cliente ideal?
+              <textarea name="publico" rows="2" placeholder="Ex.: pessoas da cidade, empresas, jovens, famílias..."></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>03</span> Direção visual e conceito</legend>
+          <p class="briefing-help">Queremos entender o estilo do projeto. A opção artesanal é ideal para marcas que querem uma identidade ilustrada e exclusiva — por exemplo, uma loja de skate com desenhos detalhados ou uma banda de rock com estética própria.</p>
+          <div class="briefing-grid">
+            <label class="briefing-full">Qual estilo combina mais com sua marca?
+              <select name="estilo" id="visualStyle">
+                <option value="Visual profissional e limpo">Visual profissional e limpo</option>
+                <option value="Moderno e minimalista">Moderno e minimalista</option>
+                <option value="Artes feitas à mão / conceito ilustrado">Artes feitas à mão / conceito ilustrado</option>
+                <option value="Urbano / street / skate">Urbano / street / skate</option>
+                <option value="Rock / alternativo / underground">Rock / alternativo / underground</option>
+                <option value="Elegante / sofisticado">Elegante / sofisticado</option>
+                <option value="Rústico / artesanal">Rústico / artesanal</option>
+                <option value="Ainda não sei — quero sugestões">Ainda não sei — quero sugestões</option>
+              </select>
+            </label>
+            <div class="briefing-full craft-panel" id="craftPanel">
+              <label class="craft-check">
+                <input type="checkbox" name="artes" value="Tenho interesse em artes feitas à mão / conceito exclusivo" />
+                <span><strong>Tenho interesse em um conceito artístico feito especialmente para minha marca.</strong><small>Ilustrações, desenhos, lettering, texturas e detalhes visuais criados para dar personalidade ao site.</small></span>
+              </label>
+              <label>Conte um pouco sobre a ideia artística
+                <textarea name="conceito" rows="3" placeholder="Ex.: desenhos de skates e shapes, caveiras e elementos de rock, traços de lápis, estética vintage..."></textarea>
+              </label>
+            </div>
+            <label>Quais cores gostaria de usar?
+              <input name="cores" placeholder="Ex.: preto, branco e vermelho" />
+            </label>
+            <label>Você já tem logotipo?
+              <select name="logo">
+                <option value="">Selecione</option>
+                <option>Sim, tenho em boa qualidade</option>
+                <option>Tenho, mas preciso encontrar o arquivo</option>
+                <option>Não tenho logotipo</option>
+                <option>Quero conversar sobre identidade visual</option>
+              </select>
+            </label>
+            <label class="briefing-full">Sites, marcas ou imagens de referência
+              <textarea name="referencias" rows="3" placeholder="Cole links ou descreva referências de estilo, cores, desenhos e sites que você gosta."></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>04</span> Estrutura e funcionalidades</legend>
+          <p class="briefing-help">Nosso formato padrão é um site de uma página, com apresentação, informações do negócio e contato direto. Itens adicionais podem ser avaliados e orçados separadamente.</p>
+          <div class="briefing-check-grid">
+            <label><input type="checkbox" name="secoes" value="Apresentação da empresa / história" /> Apresentação da empresa / história</label>
+            <label><input type="checkbox" name="secoes" value="Produtos ou serviços" /> Produtos ou serviços</label>
+            <label><input type="checkbox" name="secoes" value="Galeria de fotos / portfólio" /> Galeria de fotos / portfólio</label>
+            <label><input type="checkbox" name="secoes" value="Depoimentos de clientes" /> Depoimentos de clientes</label>
+            <label><input type="checkbox" name="secoes" value="Equipe" /> Equipe</label>
+            <label><input type="checkbox" name="secoes" value="Localização / mapa" /> Localização / mapa</label>
+            <label><input type="checkbox" name="secoes" value="Botão de WhatsApp" checked /> Botão de WhatsApp</label>
+            <label><input type="checkbox" name="secoes" value="Links para redes sociais" /> Links para redes sociais</label>
+            <label><input type="checkbox" name="secoes" value="Formulário de orçamento / contato" /> Formulário de orçamento / contato</label>
+            <label><input type="checkbox" name="secoes" value="Agendamento" /> Agendamento</label>
+            <label><input type="checkbox" name="secoes" value="Mais de uma página" /> Mais de uma página</label>
+            <label><input type="checkbox" name="secoes" value="Loja virtual / pagamentos" /> Loja virtual / pagamentos</label>
+          </div>
+          <label class="briefing-full briefing-label-spaced">Outras funções ou páginas que você imagina
+            <textarea name="extras" rows="3" placeholder="Explique qualquer necessidade que não apareceu acima."></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>05</span> Materiais disponíveis</legend>
+          <div class="briefing-grid">
+            <label>Você já tem fotos do negócio / produtos?
+              <select name="fotos">
+                <option value="">Selecione</option>
+                <option>Sim, tenho fotos próprias</option>
+                <option>Tenho algumas fotos</option>
+                <option>Ainda preciso produzir</option>
+                <option>Quero usar imagens ilustrativas</option>
+              </select>
+            </label>
+            <label>Já possui domínio ou hospedagem?
+              <select name="dominio">
+                <option value="">Selecione</option>
+                <option>Tenho domínio e hospedagem</option>
+                <option>Tenho apenas o domínio</option>
+                <option>Não tenho nenhum dos dois</option>
+                <option>Não sei o que é / preciso de orientação</option>
+              </select>
+            </label>
+            <label>Instagram ou outras redes sociais
+              <input name="redes" placeholder="@suaempresa ou links" />
+            </label>
+            <label>Horário de atendimento
+              <input name="horarios" placeholder="Ex.: seg. a sex., das 8h às 18h" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>06</span> Quando podemos conversar?</legend>
+          <p class="briefing-help">Escolha os dias em que costuma ter disponibilidade. Depois combinamos o melhor horário por WhatsApp ou e-mail.</p>
+          <div class="briefing-grid">
+            <label>Primeira data disponível
+              <input type="date" name="data1" />
+            </label>
+            <label>Segunda opção de data
+              <input type="date" name="data2" />
+            </label>
+            <label>Terceira opção de data
+              <input type="date" name="data3" />
+            </label>
+            <label>Período preferido
+              <select name="periodo">
+                <option value="">Qualquer período</option>
+                <option>Manhã</option>
+                <option>Horário de almoço</option>
+                <option>Tarde</option>
+                <option>Noite</option>
+              </select>
+            </label>
+            <label class="briefing-full">Outros horários ou observações sobre sua disponibilidade
+              <textarea name="disponibilidade" rows="2" placeholder="Ex.: depois das 18h; apenas terça e quinta; posso conversar por chamada..."></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>07</span> Mais alguns detalhes</legend>
+          <div class="briefing-grid">
+            <label>Quando gostaria de ter o site pronto?
+              <select name="prazo">
+                <option value="">Sem prazo definido</option>
+                <option>O quanto antes</option>
+                <option>Em até 15 dias</option>
+                <option>Em até 30 dias</option>
+                <option>Daqui a 1–3 meses</option>
+                <option>Tenho uma data específica (explicar abaixo)</option>
+              </select>
+            </label>
+            <label>Como conheceu a Code Base Websites?
+              <select name="origem">
+                <option value="">Selecione</option>
+                <option>Indicação</option>
+                <option>Instagram</option>
+                <option>WhatsApp</option>
+                <option>Pesquisa na internet</option>
+                <option>Outro</option>
+              </select>
+            </label>
+            <label class="briefing-full">Algo mais que devemos saber?
+              <textarea name="observacoes" rows="3" placeholder="Dúvidas, expectativas, orçamento ou qualquer detalhe importante para o projeto."></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="briefing-terms">
+          <strong>Como funciona depois do briefing?</strong>
+          <p>Primeiro conversamos e montamos uma prévia para você avaliar, sem compromisso financeiro. Se aprovar a proposta, o pagamento é dividido em 50% na aprovação e 50% na entrega final. O valor inicial divulgado é de R$ 300 e pode variar conforme o escopo. Domínio, hospedagem e outros serviços de terceiros, quando necessários, são custos à parte.</p>
+          <label class="briefing-consent"><input type="checkbox" name="ciente" required /> <span>Confirmo que as informações estão corretas e autorizo a equipe a entrar em contato para conversar sobre este projeto.</span></label>
+        </div>
+
+        <button class="btn pri briefing-submit" type="submit">Enviar briefing pelo WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="briefing-footnote">Ao clicar, seu aplicativo do WhatsApp será aberto com as respostas organizadas em uma mensagem. Você poderá revisar e enviar para nossa equipe.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="briefing-footer">
+    <a class="brand" href="index.html"><img class="ink" src="head-logo.webp" alt="" /><span class="wm">Code Base Websites</span></a>
+    <span>© 2026 Code Base Websites · Sites para pequenos negócios.</span>
+    <a href="index.html">Voltar ao site principal ↑</a>
+  </footer>
+
+  <script>
+    const form = document.getElementById("clientBriefing");
+    const visualStyle = document.getElementById("visualStyle");
+    const craftPanel = document.getElementById("craftPanel");
+    const dateInputs = [...form.querySelectorAll('input[type="date"]')];
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    dateInputs.forEach(input => input.min = localToday);
+
+    function updateCraftPanel() {
+      craftPanel.classList.toggle("is-highlighted", visualStyle.value === "Artes feitas à mão / conceito ilustrado");
+    }
+    visualStyle.addEventListener("change", updateCraftPanel);
+    updateCraftPanel();
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const lines = [
+        "Olá, Code Base Websites! Quero conversar sobre a criação de um site.",
+        "",
+        "DADOS DE CONTATO",
+        `Nome: ${data.get("nome") || "Não informado"}`,
+        `Empresa: ${data.get("empresa") || "Não informado"}`,
+        `Celular/WhatsApp: ${data.get("whatsapp") || "Não informado"}`,
+        `E-mail: ${data.get("email") || "Não informado"}`,
+        "",
+        "NEGÓCIO",
+        `Ramo: ${data.get("ramo") || "Não informado"}`,
+        `Região: ${data.get("regiao") || "Não informado"}`,
+        `Serviços/produtos: ${data.get("servicos") || "Não informado"}`,
+        `Descrição do site: ${data.get("descricao") || "Não informado"}`,
+        `Público: ${data.get("publico") || "Não informado"}`,
+        "",
+        "ESTILO E CONCEITO",
+        `Estilo: ${data.get("estilo") || "Não informado"}`,
+        `Conceito artesanal: ${data.get("artes") ? "Sim" : "Não"}`,
+        `Ideia artística: ${data.get("conceito") || "Não informado"}`,
+        `Cores: ${data.get("cores") || "Não informado"}`,
+        `Logotipo: ${data.get("logo") || "Não informado"}`,
+        `Referências: ${data.get("referencias") || "Não informado"}`,
+        "",
+        "ESTRUTURA",
+        `Seções/funções: ${data.getAll("secoes").join(", ") || "A definir"}`,
+        `Outras funções: ${data.get("extras") || "Não informado"}`,
+        "",
+        "MATERIAIS",
+        `Fotos: ${data.get("fotos") || "Não informado"}`,
+        `Domínio/hospedagem: ${data.get("dominio") || "Não informado"}`,
+        `Redes sociais: ${data.get("redes") || "Não informado"}`,
+        `Horários: ${data.get("horarios") || "Não informado"}`,
+        "",
+        "DISPONIBILIDADE PARA CONVERSA",
+        `Datas: ${[data.get("data1"), data.get("data2"), data.get("data3")].filter(Boolean).join(", ") || "A combinar"}`,
+        `Período: ${data.get("periodo") || "A combinar"}`,
+        `Observações: ${data.get("disponibilidade") || "Nenhuma"}`,
+        "",
+        "PRAZO E OBSERVAÇÕES",
+        `Prazo desejado: ${data.get("prazo") || "Sem prazo definido"}`,
+        `Como conheceu: ${data.get("origem") || "Não informado"}`,
+        `Observações: ${data.get("observacoes") || "Nenhuma"}`,
+        "",
+        "Estou ciente de que esta é uma conversa inicial e aguardo o contato de vocês!"
+      ];
+
+      const url = "https://wa.me/5548996180568?text=" + encodeURIComponent(lines.join("\n"));
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>

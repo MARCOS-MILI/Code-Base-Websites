@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área do cliente | Code Base Websites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f4f6fc;color:#111827;font:15px/1.6 Inter,sans-serif}.top{background:#fff;border-bottom:1px solid #dfe5f2;padding:16px 5vw;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font:700 18px "Space Grotesk",sans-serif;color:#1240e0}.top button,.action{border:0;border-radius:10px;padding:11px 16px;background:#1240e0;color:#fff;font-weight:700;cursor:pointer}.wrap{max-width:850px;margin:9vh auto;padding:0 20px}.panel{background:#fff;border:1px solid #e1e7f3;border-radius:20px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 50px #182c5b0b}.eyebrow{color:#1240e0;text-transform:uppercase;font-size:11px;letter-spacing:.14em;font-weight:700}h1{font:700 clamp(28px,5vw,40px)/1.1 "Space Grotesk",sans-serif;margin:10px 0}p{color:#657086}.state{margin-top:22px;padding:18px;border-radius:12px;background:#edf2ff;border:1px solid #d5e0ff;color:#203b87}.state.blocked{background:#fff0f0;border-color:#ffd3d3;color:#8a2424}small{color:#798397}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="brand">Code Base Websites</div><button id="logout" type="button">Sair</button></header>
+  <main class="wrap">
+    <section class="panel">
+      <div class="eyebrow">Área do cliente</div>
+      <h1 id="hello">Olá!</h1>
+      <p>Este é o espaço de acompanhamento da sua conta na Code Base Websites.</p>
+      <div id="state" class="state">Verificando a aprovação da sua conta...</div>
+      <p><small>Para dúvidas, fale com nossa equipe pelo WhatsApp (48) 99618-0568.</small></p>
+    </section>
+  </main>
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    const state = document.getElementById("state");
+    document.getElementById("logout").addEventListener("click", () => signOut(auth).then(() => location.replace("login.html")));
+    onAuthStateChanged(auth, async user => {
+      if (!user) { location.replace("login.html"); return; }
+      document.getElementById("hello").textContent = "Olá, " + (user.displayName || "cliente") + "!";
+      try {
+        const snapshot = await getDoc(doc(db, "users", user.uid));
+        if (!snapshot.exists()) { location.replace("login.html"); return; }
+        const profile = snapshot.data();
+        if (profile.status === "approved") {
+          state.textContent = "Sua conta foi aprovada. Nossa equipe poderá compartilhar atualizações e informações do seu projeto por este canal.";
+        } else if (profile.status === "blocked") {
+          state.className = "state blocked";
+          state.textContent = "Sua conta está temporariamente bloqueada. Entre em contato com nossa equipe.";
+        } else {
+          state.textContent = "Sua conta ainda está aguardando aprovação. Você receberá acesso assim que nossa equipe concluir a análise.";
+        }
+      } catch (error) {
+        console.error(error);
+        state.textContent = "Não foi possível consultar sua conta. Verifique se o Firestore já foi configurado.";
+      }
+    });
+  </script>
+</body>
+</html>
