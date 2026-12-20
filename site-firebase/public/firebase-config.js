@@ -5,7 +5,7 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase
 // Esta configuração é pública para aplicações Web. A proteção dos dados
 // é feita pelas regras do Firestore e pelo Firebase Authentication.
 const firebaseConfig = {
-  apiKey: "AIzaSyAn1G1Gofy-vbRuOmMXjde03la9p4rm6bTI",
+  apiKey: "AIzaSyAnG1Gofy-vbRuOmMXjde03la9p4rm6bTI",
   authDomain: "code-base-websites.firebaseapp.com",
   projectId: "code-base-websites",
   storageBucket: "code-base-websites.firebasestorage.app",
